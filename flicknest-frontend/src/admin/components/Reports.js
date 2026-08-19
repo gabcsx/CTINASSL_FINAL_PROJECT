@@ -6,7 +6,6 @@ import {
   getReportHistory,
   getReportsMoviesPerMonth,
   getReportsUserGrowth,
-  getReportsTopRatedMovies,
   generateReport,
   downloadReport,
   deleteReport
@@ -33,7 +32,6 @@ const Reports = () => {
   // --- Analytics Data ---
   const [moviesPerMonth, setMoviesPerMonth] = useState([]);
   const [userGrowth, setUserGrowth] = useState([]);
-  const [topRatedMovies, setTopRatedMovies] = useState([]);
 
   // --- Fetch history and analytics on mount ---
   useEffect(() => {
@@ -42,12 +40,10 @@ const Reports = () => {
         setHistory(await getReportHistory());
         setMoviesPerMonth(await getReportsMoviesPerMonth());
         setUserGrowth(await getReportsUserGrowth());
-        setTopRatedMovies(await getReportsTopRatedMovies());
       } catch (err) {
         setHistory([]);
         setMoviesPerMonth([]);
         setUserGrowth([]);
-        setTopRatedMovies([]);
       }
     };
     loadData();

@@ -3,14 +3,14 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c green,cyan \"npm --prefix flicknest-backend run dev\" \"npm --prefix flicknest-frontend start\"",
-    "backend": "npm --prefix flicknest-backend run dev",
-    "frontend": "npm --prefix flicknest-frontend start",
-    "build": "npm --prefix flicknest-frontend run build",
-    "build:prod": "npm --prefix flicknest-frontend run build:prod",
-    "start:prod": "set NODE_ENV=production&& npm --prefix flicknest-backend start",
-    "postinstall": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"npm --prefix flicknest-backend install; npm --prefix flicknest-frontend install\""
-  },
+  "dev": "concurrently -n backend,frontend -c green,cyan \"npm --prefix flicknest-backend run dev\" \"npm --prefix flicknest-frontend start\"",
+  "backend": "npm --prefix flicknest-backend run dev",
+  "frontend": "npm --prefix flicknest-frontend start",
+  "build": "npm --prefix flicknest-frontend run build",
+  "build:prod": "npm --prefix flicknest-frontend run build:prod",
+  "start:prod": "set NODE_ENV=production&& npm --prefix flicknest-backend start",
+  "postinstall": "npm --prefix flicknest-backend install && npm --prefix flicknest-frontend install"
+},
   "dependencies": {
     "recharts": "^3.5.1"
   },
